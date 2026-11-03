@@ -118,7 +118,7 @@
       <li class="node"><span class="sym"><i>x<sub>t+Δ</sub></i></span><small>future observation</small></li>
     </ol>
     <div class="def-cols">
-      <p>Let <i>x</i> be an observation of a biological system: an image (a micrograph, a tissue section, a light-sheet volume, a particle image), possibly paired with molecular measurements such as a transcriptome. Let <i>s<sub>t</sub></i> be its latent biological state at time <i>t</i>, and <i>a</i> an intervention, such as a genetic or chemical perturbation or a combination of them, applied over an interval <i>Δ</i>. A living world model has the three components shown above. A contribution may address only some of them: a latent predictive model, for example, needs no decoder.</p>
+      <p>Let <i>x</i> be an observation of a biological system at any scale: an image (a particle image, a micrograph, a tissue section, a light-sheet volume), possibly paired with molecular measurements such as a transcriptome. Let <i>s<sub>t</sub></i> be its latent biological state at time <i>t</i>, and <i>a</i> an intervention, such as a genetic or chemical perturbation or a combination of them, applied over an interval <i>Δ</i>. A living world model has the three components shown above. A contribution may address only some of them: a latent predictive model, for example, needs no decoder.</p>
       <p>The decoder usually generates images, but also molecular or functional readouts. Other modalities serve as views of the state, as descriptions of the intervention (a compound&rsquo;s structure, a gene&rsquo;s sequence) that let a model reach unseen interventions, and as independent evidence the model never saw, such as a held-out assay.</p>
       <p>Because snapshots are usually unpaired, the data often determine only how the state distribution changes, from <i>ρ<sub>t</sub></i> to <i>ρ<sup>a</sup><sub>t+Δ</sub></i>, not which state becomes which. Optimal transport, flow matching, and Schrödinger bridges are natural tools for this setting, but each picks one coupling among the many that match the two distributions. That coupling is an assumption (for example, least displacement) that a model should state and, where possible, test against lineage tracing or live imaging.</p>
     </div>
@@ -145,7 +145,7 @@
         <li>
           <span class="q">Q2 · Dynamics</span>
           <h3>Predicting dynamics under interventions</h3>
-          <p>How can a model learn how states evolve over time and respond to drugs and genetic edits from destructive, unpaired snapshots rather than trajectories? When are the dynamics identifiable? Can a model reach unseen interventions and combinations by representing their chemical structure or target gene, and transfer to new cell types and organisms?</p>
+          <p>How can a model learn how states evolve over time and respond to drugs and genetic edits from destructive, unpaired snapshots rather than trajectories? When are the dynamics identifiable? Can a model reach unseen interventions and combinations by representing their chemical structure or target gene, follow their effects from molecules to cells and tissues, and transfer to new cell types and organisms?</p>
         </li>
         <li>
           <span class="q">Q3 · Generation</span>
