@@ -882,9 +882,8 @@ details > p, details > ul { margin: 0 0 18px; }
   .people > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--gap)) / 2); }
 }
 @media (min-width: 1000px) {
-  .people { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  /* same card width as the rows above, centred */
-  .people-senior { grid-template-columns: repeat(3, calc((100% - 48px) / 4)); justify-content: center; }
+  /* six organizers and three senior organizers: rows of three */
+  .people { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 539px) {
   .people { --gap: 10px; }
