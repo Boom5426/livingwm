@@ -28,9 +28,9 @@ IMG = SITE / "assets" / "img"
 # Source URL and square crop box (left, top, right, bottom) in source pixels.
 # Boxes are centred on the face so the head fills about three quarters of the
 # frame where the source resolution allows. The first three photos come from the
-# organizers' homepages, Yang Zhang's from his group's homepage, and the rest
-# from the Scientific World Models workshop site, which the same organizers
-# maintain.
+# organizers' homepages, Yang Zhang's from his group's homepage, Wanli Ouyang's
+# from the CUHK faculty page, and the rest from the Scientific World Models
+# workshop site, which the same organizers maintain.
 SWM_PEOPLE = "https://taoyongcui.github.io/scientific-world-models/assets/img/people"
 PHOTOS: dict[str, tuple[str, tuple[int, int, int, int] | None]] = {
     "bo-li": ("https://boom5426.github.io/images/CV_me.jpg", (0, 25, 500, 525)),
@@ -42,6 +42,7 @@ PHOTOS: dict[str, tuple[str, tuple[int, int, int, int] | None]] = {
     "philip-torr": (f"{SWM_PEOPLE}/philip-torr.webp", None),
     "pheng-ann-heng": (f"{SWM_PEOPLE}/pheng-ann-heng.webp", (6, 4, 256, 254)),
     "yang-zhang": ("https://zhanggroup.org/people/image/yang_zhang.jpg", (85, 10, 785, 710)),
+    "wanli-ouyang": ("https://www.ie.cuhk.edu.hk/wp-content/uploads/2026/09/OUYang-Wanli_5-1.jpeg", (7, 35, 367, 395)),
 }
 PHOTO_SIZE = 400  # px, upper bound; smaller sources are kept at native size
 # Some hosts refuse urllib's default agent.

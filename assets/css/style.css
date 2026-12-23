@@ -878,12 +878,13 @@ details > p, details > ul { margin: 0 0 18px; }
 }
 .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 999px) {
-  /* an odd last card (three senior organizers) sits centred, not left */
+  /* an odd last card sits centred, not left */
   .people > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--gap)) / 2); }
 }
 @media (min-width: 1000px) {
-  /* six organizers and three senior organizers: rows of three */
+  /* six organizers in rows of three, four senior organizers in one row */
   .people { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .people-senior { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 539px) {
   .people { --gap: 10px; }
