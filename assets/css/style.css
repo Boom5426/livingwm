@@ -910,6 +910,7 @@ details > p, details > ul { margin: 0 0 18px; }
 .people h3 { margin: 14px 0 4px; font: 700 1.2rem/1.2 var(--display); letter-spacing: -0.01em; }
 .people h3 a { color: var(--ink); text-decoration: none; }
 .people h3 a:hover { color: var(--green); }
+.tbc { display: inline-block; margin-left: 2px; padding: 2px 7px; border-radius: 999px; background: var(--coral-soft); color: var(--coral); font: 600 0.72rem/1.3 var(--sans); letter-spacing: 0.03em; text-decoration: none; vertical-align: middle; }
 .people p { margin: 0 0 2px; font-size: 0.92rem; }
 .affil { font-weight: 600; color: var(--ink); }
 .role { color: var(--ink-2); }
