@@ -100,7 +100,7 @@
       </div>
       <div class="audience">
         <h3>Who should attend</h3>
-        <p>Researchers in vision and machine learning, together with the people whose images living world models learn from. A cell-biology talk and the panel pair methodological contributions with concrete biological questions.</p>
+        <p>Researchers in computer vision and machine learning, and life scientists whose images and measurements living world models learn from. The talks and the panel connect new methods with concrete biological questions.</p>
         <ul class="chips">
           <li>World models</li><li>Generative models</li><li>4D vision</li><li>Microscopy</li><li>Cell biology</li><li>Developmental biology</li><li>Structural biology</li><li>Neuroscience</li><li>Drug discovery</li>
         </ul>
@@ -110,7 +110,7 @@
     <h3 class="sub">What is a living world model?</h3>
     <ol class="flow" aria-label="The three components of a living world model: encoder, transition and decoder">
       <li class="node"><span class="sym"><i>x</i></span><small>observation</small></li>
-      <li class="edge"><span class="lbl"><b>Encoder</b><span class="math">q<sub>φ</sub>(s | x)</span></span><span class="arrow" aria-hidden="true"></span><small>learns the world state</small></li>
+      <li class="edge"><span class="lbl"><b>Encoder</b><span class="math">q<sub>φ</sub>(s | x)</span></span><span class="arrow" aria-hidden="true"></span><small>infers the world state</small></li>
       <li class="node"><span class="sym"><i>s<sub>t</sub></i></span><small>state</small></li>
       <li class="edge edge-key"><span class="lbl"><b>Transition</b><span class="math">p<sub>θ</sub>(s<sub>t+Δ</sub> | s<sub>t</sub>, a)</span></span><span class="arrow" aria-hidden="true"></span><small>predicts dynamics under <i>a</i></small></li>
       <li class="node"><span class="sym"><i>s<sub>t+Δ</sub></i></span><small>future state</small></li>
@@ -119,7 +119,7 @@
     </ol>
     <div class="def-cols">
       <p>Let <i>x</i> be an observation of a biological system at any scale: an image (a particle image, a micrograph, a tissue section, a light-sheet volume), possibly paired with molecular measurements such as a transcriptome. Let <i>s<sub>t</sub></i> be its latent biological state at time <i>t</i>, and <i>a</i> an intervention, such as a genetic or chemical perturbation or a combination of them, applied over an interval <i>Δ</i>. A living world model has the three components shown above. A contribution may address only some of them: a latent predictive model, for example, needs no decoder.</p>
-      <p>The decoder usually generates images, but also molecular or functional readouts. Other modalities serve as views of the state, as descriptions of the intervention (a compound&rsquo;s structure, a gene&rsquo;s sequence) that let a model reach unseen interventions, and as independent evidence the model never saw, such as a held-out assay.</p>
+      <p>The decoder usually generates images, but it can also produce molecular or functional readouts. Other modalities play three roles. They give further views of the state. They describe the intervention (a compound&rsquo;s structure, a gene&rsquo;s sequence), so that a model can reach interventions it has never seen. They also provide independent evidence, such as a held-out assay.</p>
       <p>Because snapshots are usually unpaired, the data often determine only how the state distribution changes, from <i>ρ<sub>t</sub></i> to <i>ρ<sup>a</sup><sub>t+Δ</sub></i>, not which state becomes which. Optimal transport, flow matching, and Schrödinger bridges are natural tools for this setting, but each picks one coupling among the many that match the two distributions. That coupling is an assumption (for example, least displacement) that a model should state and, where possible, test against lineage tracing or live imaging.</p>
     </div>
   </div>
@@ -129,7 +129,7 @@
   <div class="wrap">
     <p class="eyebrow">Key questions</p>
     <h2 id="questions-title">Three components, two worlds</h2>
-    <p class="prose intro">The workshop is organized around one core question. <em>How can we learn world states of living systems from visual observations, predict how these states evolve over time and under interventions, and generate trustworthy future states?</em> Vision world models answer it for video, where occlusion is usually transient and predictions are judged by realism and physical plausibility. Living systems meet the same difficulties in a more extreme form, and raise one key question at each component. Talks, papers, and the panel address these three.</p>
+    <p class="prose intro">World models for video already learn states, predict dynamics, and generate futures, in a setting where hidden objects usually reappear and predictions are judged by realism and physical plausibility. Living systems pose the same problem in a harder form: images show only part of the state, measurements often destroy the sample, and most interventions are never tested. Each component therefore raises one key question. The talks, papers, and panel are organized around these three.</p>
     <figure class="figure-card">
       <div class="figure-scroll" tabindex="0" role="region" aria-label="Figure 1 (scrolls sideways on small screens)">
         <img src="assets/img/figure1.svg" width="1121" height="424" loading="lazy"
@@ -140,12 +140,12 @@
         <li>
           <span class="q">Q1 · State</span>
           <h3>Learning world states</h3>
-          <p>What is the state of a living system, and how much of it can images reveal? How should a world model represent partially observed states across scales and modalities? Which parts become identifiable with molecular, spatial-omics, and functional measurements, often from other samples?</p>
+          <p>What is the state of a living system, and how much of it can images reveal? How should a world model represent partially observed states across scales and modalities? Which parts become identifiable once molecular, spatial-omics, and functional measurements are added, often from other samples?</p>
         </li>
         <li>
           <span class="q">Q2 · Dynamics</span>
           <h3>Predicting dynamics under interventions</h3>
-          <p>How can a model learn how states evolve over time and respond to drugs and genetic edits from destructive, unpaired snapshots rather than trajectories? When are the dynamics identifiable? Can a model reach unseen interventions and combinations by representing their chemical structure or target gene, follow their effects from molecules to cells and tissues, and transfer to new cell types and organisms?</p>
+          <p>How can a model learn how states evolve and respond to drugs and genetic edits when the data are destructive, unpaired snapshots rather than trajectories? When are the dynamics identifiable? Can a model generalize to unseen interventions and combinations from their chemical structure or target gene, follow their effects from molecules to cells and tissues, and transfer to new cell types and organisms?</p>
         </li>
         <li>
           <span class="q">Q3 · Generation</span>
@@ -154,9 +154,9 @@
         </li>
       </ol>
       <div class="ladder">
-        <p class="ladder-head"><span class="q">Q3 · Evaluation ladder</span> Proposed for discussion, not as an established standard. The levels are ordered by strength of evidence, not as prerequisites.</p>
+        <p class="ladder-head"><span class="q">Q3 · Evaluation ladder</span> A proposal for the forum to debate. Higher levels carry stronger evidence, and a study can aim at any level directly.</p>
         <ol class="ladder-steps">
-          <li><b>L1</b><span>Visual fidelity</span><small>only when the output is an image</small></li>
+          <li><b>L1</b><span>Visual fidelity</span><small>when the output is an image</small></li>
           <li><b>L2</b><span>Consistency with known biology</span></li>
           <li><b>L3</b><span>Calibrated predictive validity</span><small>on held-out interventions, time points, or cell types, with replicates and batches of test conditions kept out of training</small></li>
           <li><b>L4</b><span>Utility for experimental decisions</span><small>such as choosing which perturbation to test next, shown on past screens or in new experiments</small></li>
@@ -166,7 +166,7 @@
     </figure>
 
     <h3 class="sub">One template, four scales</h3>
-    <p class="prose">The three components at four biological scales, from molecules to organisms, connect communities that rarely meet at the same venue. All four are laboratory settings: the experimenter sets the intervention, as an agent sets its action, and can test a prediction by experiment and correct the model with the result. Work at a single scale is in scope, and work that links scales is especially welcome.</p>
+    <p class="prose">The same three components apply at four biological scales, from molecules to organisms, and connect communities that rarely meet at one venue. At every scale the experimenter in the laboratory chooses the intervention, as an agent chooses its action, and can then test the prediction and correct the model with the result. Work at a single scale is in scope, and work that links scales is especially welcome.</p>
     <ul class="scales">
       <li>
         <svg class="scale-ill" viewBox="0 0 240 84" aria-hidden="true" focusable="false"><g transform="translate(10 10)"><rect width="64" height="64" rx="6" fill="#cfcfcf"/>
@@ -193,7 +193,7 @@
         <h4>Tissues</h4>
         <p class="kv"><span>Observation</span>tissue sections, spatial omics, organoid imaging</p>
         <p class="kv"><span>State</span>cell composition, molecular programs</p>
-        <p class="kv"><span>Intervention</span>drug, genetic edit, development</p>
+        <p class="kv"><span>Intervention</span>drug, genetic edit, developmental time</p>
         <p class="ask"><span>Future state to generate</span>Remodeled tissue, with molecular state inferred from morphology</p>
       </li>
       <li>
@@ -213,7 +213,7 @@
   <div class="wrap">
     <p class="eyebrow">Topics</p>
     <h2 id="topics-title">Four themes</h2>
-    <p class="prose intro">The first three themes follow the components of a living world model. The fourth is the evaluation that makes its outputs trustworthy.</p>
+    <p class="prose intro">The first three themes follow the components of a living world model. The fourth asks when its outputs can be trusted.</p>
     <ol class="topics">
       <li>
         <svg class="topic-ill" viewBox="0 0 160 64" aria-hidden="true" focusable="false"><g transform="translate(4 10) scale(0.6875)"><rect width="64" height="64" rx="6" fill="#1d2233"/><circle cx="18" cy="20" r="9" fill="#4fa3e8"/><circle cx="44" cy="16" r="6" fill="#3ecf8e"/><circle cx="38" cy="42" r="11" fill="#e85bb8"/><circle cx="38" cy="42" r="5" fill="#ffd0ee"/><circle cx="14" cy="48" r="5" fill="#3ecf8e"/><circle cx="54" cy="52" r="4" fill="#f2b632"/><rect class="ln" width="64" height="64" rx="6" fill="none" stroke-width="2.9"/></g><path class="ln" d="M56 32 H80" fill="none" stroke-width="2.4"/><path d="M78 26 L88 32 L78 38 Z" fill="currentColor"/><g transform="translate(125 33) scale(.48)"><path class="ln" d="M-56,-6 C-54,-40 -18,-50 10,-44 C44,-38 60,-12 52,16 C44,44 8,52 -20,44 C-48,36 -58,20 -56,-6 Z" fill="#cdeee3" stroke-width="5"/><circle class="ln" cx="-6" cy="2" r="17" fill="#8fd3bb" stroke-width="4"/><path d="M-34 -22 L-14 -30 L14 -24 L30 -4 M-14 -30 L-2 -14 M14 -24 L24 22 L-22 26 L-34 -22" stroke="#6b7b86" stroke-width="3.6" stroke-dasharray="7 7" fill="none"/><g fill="#fff" stroke="#6b7b86" stroke-width="3.2"><circle cx="-34" cy="-22" r="6"/><circle cx="-14" cy="-30" r="6"/><circle cx="14" cy="-24" r="6"/><circle cx="30" cy="-4" r="6"/><circle cx="24" cy="22" r="6"/><circle cx="-22" cy="26" r="6"/></g></g></svg>
@@ -233,10 +233,10 @@
       <li>
         <svg class="topic-ill" viewBox="0 0 160 64" aria-hidden="true" focusable="false"><g transform="translate(4 6) scale(.5) translate(-22 -314)"><rect class="ln" x="22" y="314" width="88" height="88" rx="6" fill="#1d2233" stroke-width="4"/><circle cx="48" cy="340" r="11" fill="#4fa3e8"/><circle cx="84" cy="348" r="15" fill="#e85bb8"/><circle cx="84" cy="348" r="6" fill="#ffd0ee"/><circle cx="56" cy="380" r="7" fill="#3ecf8e"/><circle class="ln" cx="100" cy="390" r="22" fill="#fff" fill-opacity=".35" stroke-width="6"/><path class="ln" d="M116 406 L134 424" stroke-width="9" fill="none"/></g><path class="ill-green" d="M77 12 l3.5 3.5 l7 -7.5" fill="none" stroke-width="2.6"/><rect class="ill-bar" x="94" y="9.5" width="56" height="5" rx="2.5"/><path class="ill-green" d="M77 25 l3.5 3.5 l7 -7.5" fill="none" stroke-width="2.6"/><rect class="ill-bar" x="94" y="22.5" width="46" height="5" rx="2.5"/><path class="ill-amber" d="M77.5 35 q0 -4.5 3.5 -4.5 q3.5 0 3.5 3.5 q0 3 -3.5 4 v2.5" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="ill-amber-f" cx="81" cy="44.6" r="1.5"/><rect class="ill-bar" x="94" y="35.5" width="52" height="5" rx="2.5"/><path class="ill-red" d="M77 48 l8 8 M85 48 l-8 8" fill="none" stroke-width="2.6"/><rect class="ill-bar" x="94" y="48.5" width="40" height="5" rx="2.5"/></svg>
         <h3>Evaluation and trustworthiness</h3>
-        <p>Scientific metrics and benchmarks for living world models, validation against held-out interventions and independent assays, out-of-distribution generalization, uncertainty estimation, hallucination detection, provenance of synthetic images, and interpretability.</p>
+        <p>Scientific metrics and benchmarks for living world models. Validation against held-out interventions and independent assays. Out-of-distribution generalization, uncertainty estimation, and hallucination detection. Interpretability, and provenance of synthetic images.</p>
       </li>
     </ol>
-    <p class="scope">General-purpose methods for world models, video generation, and 4D vision are in scope whenever the submission argues for their relevance to a question in the life sciences. Static representation learning and conditional image generation are in scope when they serve state inference, dynamics, or intervention prediction; segmentation or classification alone, clinical diagnosis or prognosis, and models without a visual component are not. Authors will state which components their work covers and which level of the evaluation ladder their results reach. When the call opens, this site will list public datasets that support L3 tests (held-out interventions, time points, or cell types), curated by the organizers.</p>
+    <p class="scope">General-purpose methods for world models, video generation, and 4D vision are in scope when the submission shows their relevance to a question in the life sciences. Static representation learning and conditional image generation are in scope when they serve state inference, dynamics, or intervention prediction. Segmentation or classification alone, clinical diagnosis or prognosis, and models without a visual component are out of scope. Authors state which components their work covers and which level of the evaluation ladder their results reach. When the call opens, this site will list public datasets, curated by the organizers, that support L3 tests on held-out interventions, time points, or cell types.</p>
   </div>
 </section>
 
@@ -258,7 +258,7 @@
             <p class="track-tag">Non-archival</p>
             <h3>Extended abstracts and recent papers</h3>
             <p class="spec">Up to 4 pages, excluding references · CVPR 2027 style</p>
-            <p>Extended abstracts, which do not count as publications under CVPR&rsquo;s dual-submission policy, and recently accepted papers from other venues. Eligible for orals and listed on this website only. Two reviews per paper.</p>
+            <p>Extended abstracts, which do not count as publications under CVPR&rsquo;s dual-submission policy, and recently accepted papers from other venues. Eligible for oral presentation, and listed on this website rather than in the proceedings. Two reviews per paper.</p>
           </article>
         </div>
 
@@ -269,14 +269,15 @@
           </details>
           <details>
             <summary>Responsible submissions</summary>
+            <p>We ask authors to:</p>
             <ul class="checks">
-              <li>Papers state their data sources and licenses, and the consent and ethics approval for any human-derived cells or tissue.</li>
-              <li>Synthetic cell images and structures are clearly labeled as synthetic.</li>
-              <li>Accepted papers state which predictions were tested experimentally. A predicted response is a hypothesis, not a measurement.</li>
-              <li>Papers that design proteins or compounds discuss the risks of misuse.</li>
-              <li>We encourage reporting batch effects (laboratory, microscope, plate layout, cell line) and dataset composition.</li>
-              <li>The workshop follows the CVPR 2027 policy on large language models for authors and reviewers. Reviewers may not upload submissions to external AI services.</li>
+              <li>State data sources and licenses, and the consent and ethics approval for any human-derived cells or tissue.</li>
+              <li>Label synthetic cell images and structures clearly as synthetic.</li>
+              <li>State in the accepted version which predictions were tested experimentally. A predicted response is a hypothesis, not a measurement.</li>
+              <li>Discuss the risks of misuse when a paper designs proteins or compounds.</li>
+              <li>Report batch effects (laboratory, microscope, plate layout, cell line) and dataset composition where possible.</li>
             </ul>
+            <p>The workshop follows the CVPR 2027 policy on large language models for authors and reviewers. Reviewers may not upload submissions to external AI services.</p>
           </details>
           <details>
             <summary>Awards and student support</summary>
@@ -290,7 +291,7 @@
         <p class="small">Tentative until the call for papers opens in January 2027. All deadlines 23:59 AoE.</p>
         <ol class="timeline">
           <li><time datetime="2026-12-22">22 Dec 2026</time><span>Workshop accepted to CVPR 2027</span></li>
-          <li><time datetime="2027-01">Jan 2027</time><span>Call for papers, OpenReview and the L3 dataset list open</span></li>
+          <li><time datetime="2027-01">Jan 2027</time><span>Call for papers opens on OpenReview, L3 dataset list posted</span></li>
           <li class="key"><time datetime="2027-03-06">6 Mar 2027</time><span>Archival submission deadline</span></li>
           <li><time datetime="2027-03-22">22 Mar 2027</time><span>Archival notification</span></li>
           <li><time datetime="2027-03-29">29 Mar 2027</time><span>Archival author metadata due</span></li>
@@ -298,7 +299,7 @@
           <li><time datetime="2027-04-23">23 Apr 2027</time><span>Archival camera-ready due</span></li>
           <li><time datetime="2027-05-05">5 May 2027</time><span>Non-archival notification</span></li>
           <li><time datetime="2027-05-20">20 May 2027</time><span>Final program online</span></li>
-          <li class="key"><time datetime="2027-06">20 or 21 Jun</time><span>Workshop in Seattle</span></li>
+          <li class="key"><time datetime="2027-06">Jun 2027</time><span>Workshop in Seattle, 20 or 21 June</span></li>
         </ol>
       </aside>
     </div>
@@ -309,22 +310,22 @@
   <div class="wrap">
     <p class="eyebrow">Program</p>
     <h2 id="program-title">A half day from vision to experiments</h2>
-    <p class="prose intro">About 4.5 hours with four invited talks across the three key questions, oral presentations from both paper tracks, a poster session, and a panel and open-problems forum. The workshop is in person, and all talks are streamed and recorded for the CVPR virtual site.</p>
+    <p class="prose intro">In about 4.5 hours, the program combines four invited talks across the three key questions, oral presentations from both paper tracks, a poster session, and a panel with an open-problems forum. The workshop is in person, and all talks are streamed and recorded for the CVPR virtual site.</p>
 
     <h3 class="sub">Invited speakers</h3>
-    <p class="prose">Speakers are announced as they confirm. Each talk takes a key question, and the panel brings vision and biology researchers together.</p>
+    <p class="prose">All speakers listed here have confirmed. Each talk takes up one key question, and the panel brings vision and biology researchers together.</p>
     <ul class="slots">
       <li><svg class="slot-ic"><use href="#i-video"/></svg><b>Q1 · World states that persist out of sight</b><span><a href="https://georgiagkioxari.com/">Georgia Gkioxari</a>, Caltech</span></li>
       <li><svg class="slot-ic"><use href="#i-cell"/></svg><b>Q1 · Learning cell states from images</b><span><a href="https://www.vanvalen.caltech.edu/">David Van Valen</a>, Caltech</span></li>
       <li><svg class="slot-ic"><use href="#i-video"/></svg><b>Q2 · Physical to living world models: what transfers and what breaks</b><span><a href="https://jiajunwu.com/">Jiajun Wu</a>, Stanford University</span></li>
       <li><svg class="slot-ic"><use href="#i-branch"/></svg><b>Q3 · Judging world models by the decisions they support</b><span><a href="https://yilundu.github.io/">Yilun Du</a>, Harvard University</span></li>
-      <li class="slot-panel"><svg class="slot-ic"><use href="#i-chat"/></svg><b>Panel and open-problems forum</b><span><a href="https://runxi-shen.github.io/cv/">Runxi Shen</a>, Broad Institute and Purdue University; more to be announced</span></li>
+      <li class="slot-panel"><svg class="slot-ic"><use href="#i-chat"/></svg><b>Panel and open-problems forum</b><span><a href="https://runxi-shen.github.io/cv/">Runxi Shen</a>, Purdue University. More panelists to be announced</span></li>
     </ul>
 
     <div class="program-grid">
       <div>
         <h3 class="sub">Preliminary schedule</h3>
-        <p class="small">Morning slot shown, Pacific Daylight Time. An afternoon slot keeps the same order.</p>
+        <p class="small">Shown for a morning slot, in Pacific Daylight Time. If CVPR assigns the afternoon, the order stays the same.</p>
         <ol class="schedule">
           <li><time>08:30</time><span>Opening: what is a living world model?</span></li>
           <li class="talk"><time>08:40</time><span><b>Invited talk 1 (Q1)</b> World states that persist out of sight</span></li>
@@ -344,10 +345,10 @@
           <p>Which predictions can we test, and against what?</p>
           <footer>The forum question</footer>
         </blockquote>
-        <p>The panel turns Q3 into a working session, moderated by Yingcheng Wu. Each panelist opens with one prediction problem from their field and the independent data that could test it. The discussion then places these problems on the evaluation ladder: which predictions can be tested now and against what data, which outputs remain hypotheses, and which metrics reflect experimental value. Openings take 10 minutes, discussion 15, and audience questions, including questions submitted online, the last 10. The answers feed a one-page evaluation checklist, published after the workshop.</p>
+        <p>The panel turns Q3 into a working session, moderated by Yingcheng Wu. Each panelist opens with one prediction problem from their field and the independent data that could test it. The discussion then places these problems on the evaluation ladder: which predictions can be tested now and against what data, which outputs remain hypotheses, and which metrics reflect experimental value. Openings take 10 minutes, discussion 15, and audience questions, including those submitted online, the last 10. The answers feed a one-page evaluation checklist.</p>
         <details>
-          <summary>Taking part remotely</summary>
-          <p>One organizer relays online questions in every Q&amp;A slot. Authors who cannot travel may present through a prerecorded video, with their poster displayed by an organizer or coauthor. An asynchronous discussion channel stays open for two weeks after the workshop. Accepted papers, posters, and slides (with author consent) will be posted on this website. Within four weeks, the organizers will publish a one-page evaluation checklist from the forum: what was observed, what was predicted, which conditions were held out, and what independent evidence tested each prediction.</p>
+          <summary>Remote participation and materials</summary>
+          <p>One organizer relays online questions in every Q&amp;A slot. Authors who cannot travel may present through a prerecorded video, with their poster displayed by an organizer or coauthor. An asynchronous discussion channel stays open for two weeks after the workshop. Accepted papers, posters, and slides (with author consent) will be posted on this website. Within four weeks of the workshop, the organizers will publish the evaluation checklist from the forum: what was observed, what was predicted, which conditions were held out, and what independent evidence tested each prediction.</p>
         </details>
       </div>
     </div>
@@ -365,7 +366,7 @@
           <h3><a href="https://boom5426.github.io/">Bo Li</a></h3>
           <p class="affil">University of Macau</p>
           <p class="role">PhD candidate; visiting student, National University of Singapore</p>
-          <p class="focus">Cell states and their responses to perturbations (Q1,&nbsp;Q2)</p>
+          <p class="focus">Multimodal virtual cells, perturbation prediction, and closed-loop discovery</p>
         </div>
       </li>
       <li>
@@ -374,16 +375,16 @@
           <h3><a href="https://taoyongcui.github.io/">Taoyong Cui</a></h3>
           <p class="affil">The Chinese University of Hong Kong</p>
           <p class="role">PhD student; visiting PhD researcher, Stanford University</p>
-          <p class="focus">World models from molecules to immune systems (Q2)</p>
+          <p class="focus">World models and AI for science, from molecular simulation to immune systems</p>
         </div>
       </li>
       <li>
         <img src="assets/img/people/ling-yang.webp" alt="" width="112" height="112" loading="lazy">
         <div>
           <h3><a href="https://yangling0818.github.io/">Ling Yang</a></h3>
-          <p class="affil">Princeton University</p>
-          <p class="role">Postdoctoral Researcher; incoming Assistant Professor, Peking University</p>
-          <p class="focus">Diffusion models for images, text and molecules (Q3)</p>
+          <p class="affil">Peking University</p>
+          <p class="role">Assistant Professor</p>
+          <p class="focus">Diffusion models for images, text, and molecules, and generative environments for AI discovery</p>
         </div>
       </li>
       <li>
@@ -392,7 +393,7 @@
           <h3><a href="https://charles-wu.com/">Yingcheng Wu</a></h3>
           <p class="affil">Stanford University</p>
           <p class="role">Postdoctoral Scholar in Pathology</p>
-          <p class="focus">Biomedical world models and AI scientists for the lab (Q2)</p>
+          <p class="focus">Biomedical world models, cancer immunology, and AI scientists for the lab</p>
         </div>
       </li>
       <li>
@@ -400,8 +401,8 @@
         <div>
           <h3><a href="https://yinzhenfei.github.io/">Zhenfei Yin</a></h3>
           <p class="affil">University of Oxford</p>
-          <p class="role">Postdoctoral Researcher</p>
-          <p class="focus">World simulators and embodied agents for science (Q3)</p>
+          <p class="role">Postdoctoral Researcher; incoming Assistant Professor, Shanghai Innovation Institute</p>
+          <p class="focus">World simulators, embodied and multi-agent systems, and AI scientists</p>
         </div>
       </li>
       <li>
@@ -409,8 +410,8 @@
         <div>
           <h3><a href="https://www.intelligentrobotics-acrossscales.com/">Dandan Zhang</a></h3>
           <p class="affil">Imperial College London</p>
-          <p class="role">Assistant Professor, Department of Bioengineering</p>
-          <p class="focus">Embodied AI across scales, from patch-clamp robots to lab automation</p>
+          <p class="role">Assistant Professor of Bioengineering; Director, Multi-Scale Embodied Intelligence Laboratory</p>
+          <p class="focus">Embodied AI and robotics across scales, from patch-clamp robots to dexterous manipulation and lab automation</p>
         </div>
       </li>
     </ul>
@@ -421,8 +422,8 @@
         <div>
           <h3><a href="https://torrvision.com/">Philip Torr</a> <abbr class="tbc" title="To be confirmed">TBC</abbr></h3>
           <p class="affil">University of Oxford</p>
-          <p class="role">Professor of Engineering Science</p>
-          <p class="focus">Computer vision, AI safety and AI scientists</p>
+          <p class="role">Professor of Engineering Science; leads the Torr Vision Group. FRS, FREng</p>
+          <p class="focus">Computer vision and machine learning, with current work on AI safety and autonomous AI scientists</p>
         </div>
       </li>
       <li>
@@ -430,8 +431,8 @@
         <div>
           <h3><a href="https://www.cse.cuhk.edu.hk/people/faculty/pheng-ann-heng/">Pheng Ann Heng</a></h3>
           <p class="affil">The Chinese University of Hong Kong</p>
-          <p class="role">Choh-Ming Li Professor of Computer Science and Engineering</p>
-          <p class="focus">Biomedical image analysis and visualization (Q1)</p>
+          <p class="role">Choh-Ming Li Professor of Computer Science and Engineering; Director, Institute of Medical Intelligence and XR</p>
+          <p class="focus">AI for biomedical image analysis, visualization, surgical simulation, and extended reality</p>
         </div>
       </li>
       <li>
@@ -440,7 +441,7 @@
           <h3><a href="https://zhanggroup.org/">Yang Zhang</a></h3>
           <p class="affil">National University of Singapore</p>
           <p class="role">Professor of Computer Science and of Biochemistry</p>
-          <p class="focus">Protein structure prediction, blind-tested in CASP (Q1,&nbsp;Q3)</p>
+          <p class="focus">AI for the structure, function, and design of proteins and RNAs, from I-TASSER to drug discovery</p>
         </div>
       </li>
       <li>
@@ -449,7 +450,7 @@
           <h3><a href="https://www.ie.cuhk.edu.hk/faculty/ouyang-wanli/">Wanli Ouyang</a></h3>
           <p class="affil">The Chinese University of Hong Kong</p>
           <p class="role">Professor of Information Engineering</p>
-          <p class="focus">Computer vision and AI for science, including weather forecasting</p>
+          <p class="focus">Computer vision, deep learning, and AI for science, from visual recognition to global weather forecasting</p>
         </div>
       </li>
     </ul>
