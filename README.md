@@ -1,6 +1,6 @@
 # LivingWM website
 
-Website of **Living World Models: From Vision to Experiments**, a half-day workshop at CVPR 2027 (accepted December 2026).
+Website of **Living World Models: From Vision to Scientific Discovery**, a half-day workshop at CVPR 2027 (accepted December 2026).
 Live at <https://boom5426.github.io/livingwm/> (GitHub Pages, branch `main`, root folder).
 
 A static site: one HTML page, one stylesheet and one small script, with no build step. `.nojekyll` stops GitHub Pages from running Jekyll.
